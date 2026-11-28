@@ -1,0 +1,248 @@
+/* ===== PAGE LAYOUT ===== */
+.page {
+
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.5s ease;
+  color: var(--page-text);
+  background: var(--page-bg);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== SKILLS CONTAINER ===== */
+.skills-container {
+  max-width: 1000px;
+  width: 100%;
+}
+
+.skills-container h2 {
+  text-align: center;
+  margin-bottom: 120px;
+  font-size: 2.5rem;
+  letter-spacing: 2px;
+  color: var(--page-text);
+  position: relative;
+}
+
+.skills-container h2::after {
+  content: '';
+  width: 80px;
+  height: 3px;
+  background: var(--logo-glow);
+  display: block;
+  margin: 10px auto 0 auto;
+  border-radius: 2px;
+  animation: glow-line 1.5s infinite alternate;
+}
+
+/* ===== LOGO GRID ===== */
+.skills-grid {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+/* ===== FLOATING LOGO WITH FADE ===== */
+.logo-box {
+  cursor: pointer;
+  position: relative;
+  animation: floatFade 4s ease-in-out infinite;
+  transition: transform 0.5s ease;
+}
+
+.logo-box:hover {
+  transform: translateY(-20px) scale(1.2) rotate(5deg);
+}
+
+/* smoother glow pulse */
+.logo-box::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--logo-glow), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+.logo-box:hover::before {
+  opacity: 1;
+  animation: pulse 1s infinite;
+}
+
+/* logo image */
+.logo-box img {
+  width: 150px;
+  height: 150p;
+  border-radius: 12px;
+  filter: drop-shadow(0 0 10px var(--logo-glow));
+  transition: transform 0.4s ease;
+}
+
+/* ===== CONTINUOUS FLOAT + FADE ANIMATION ===== */
+@keyframes floatFade {
+  0%   { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0.5; }
+  25%  { transform: translateY(-8px) rotate(2deg) scale(1.03); opacity: 0.7; }
+  50%  { transform: translateY(-12px) rotate(-2deg) scale(1.05); opacity: 1; }
+  75%  { transform: translateY(-8px) rotate(2deg) scale(1.03); opacity: 0.7; }
+  100% { transform: translateY(0px) rotate(0deg) scale(1); opacity: 0.5; }
+}
+
+/* ===== POPUP OVERLAY ===== */
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  animation: fadeInOverlay 0.4s ease forwards;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+
+.popup-overlay.fade-out {
+  animation: fadeOutOverlay 0.3s ease forwards;
+}
+
+/* ===== MODERN GLASS POPUP ===== */
+.popup-card {
+  width: 360px;
+  padding: 35px;
+  border-radius: 20px;
+  text-align: center;
+  background: var(--card-bg);
+  border: var(--card-border);
+  backdrop-filter: blur(15px);
+  color: var(--page-text);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+  opacity: 0;
+  transform: scale(0.85);
+  animation: fadeInCard 0.4s ease forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.popup-card.fade-out {
+  animation: fadeOutCard 0.3s ease forwards;
+}
+
+.popup-card * {
+  position: relative;
+  z-index: 1;
+}
+
+.popup-card img {
+  width: 90px;
+  margin-bottom: 15px;
+  transition: transform 0.3s ease;
+}
+
+.popup-card img:hover {
+  transform: rotate(10deg) scale(1.05);
+}
+
+.popup-card h3 {
+  margin-bottom: 8px;
+  font-size: 1.5rem;
+  color: var(--page-text);
+  animation: fadeUp 0.5s ease forwards;
+}
+
+.popup-card p {
+  opacity: 0.9;
+  color: var(--page-text);
+  margin-bottom: 12px;
+  animation: fadeUp 0.6s ease forwards;
+}
+
+.popup-card .percentage {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-top: 5px;
+  animation: fadeUp 0.7s ease forwards;
+}
+
+/* ===== BUTTON ===== */
+.popup-card button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: none;
+  background: var(--button-bg);
+  color: var(--button-text);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.3s ease;
+}
+
+.popup-card button:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+
+/* ===== SKILL BAR ===== */
+.skill-bar {
+  width: 100%;
+  height: 10px;
+  background: var(--bar-bg);
+  border-radius: 25px;
+  overflow: hidden;
+  margin-top: 12px;
+}
+
+.skill-progress {
+  height: 100%;
+  border-radius: 25px;
+  transition: width 1s ease;
+  background: var(--bar-gradient);
+  box-shadow: var(--bar-glow);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes float { 0%,100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+@keyframes pulse { 0% { transform: scale(0.9); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(0.95); opacity: 0.9; } }
+@keyframes fadeInOverlay { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeOutOverlay { from { opacity: 1; } to { opacity: 0; } }
+@keyframes fadeInCard { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: scale(1); } }
+@keyframes fadeOutCard { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(0.85); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes glow-line { from { box-shadow: 0 0 5px var(--logo-glow); } to { box-shadow: 0 0 20px var(--logo-glow); } }
+
+/* ===== THEME SUPPORT ===== */
+
+/* Dark Mode */
+body.dark {
+  --page-bg: #0f172a;
+  --page-text: #fff;
+  --logo-glow: #4f46e5;
+  --card-bg: rgba(255,255,255,0.05);
+  --card-border: 1px solid rgba(255,255,255,0.1);
+  --card-shadow: 0 12px 30px rgba(0,0,0,0.3);
+  --button-bg: #4f46e5;
+  --button-text: #fff;
+  --overlay-bg: rgba(0,0,0,0.6);
+  --bar-bg: rgba(255,255,255,0.1);
+  --bar-gradient: linear-gradient(90deg, #4f46e5, #7c3aed);
+  --bar-glow: 0 0 10px rgba(79,70,229,0.5);
+}
+
+/* Light Mode */
+body.light {
+  --page-bg: #f1f5f9;
+  --page-text: #111;
+  --logo-glow: #7c3aed;
+  --card-bg: rgba(255,255,255,0.95);
+  --card-border: 1px solid rgba(0,0,0,0.08);
+  --card-shadow: 0 12px 30px rgba(0,0,0,0.1);
+  --button-bg: #7c3aed;
+  --button-text: #fff;
+  --overlay-bg: rgba(255,255,255,0.6);
+  --bar-bg: rgba(0,0,0,0.1);
+  --bar-gradient: linear-gradient(90deg, #4f46e5, #7c3aed);
+  --bar-glow: 0 0 10px rgba(124,58,237,0.5);
+}

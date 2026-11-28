@@ -1,0 +1,72 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+
+/* Sections */
+.section {
+  padding: 60px;
+  text-align: center;
+}
+
+.section h1 {
+  font-size: 42px;
+  margin-bottom: 20px;
+  font-weight: 700;
+  color: #1e1e2f;
+}
+
+.section p {
+  max-width: 700px;
+  margin: auto;
+  font-size: 18px;
+  color: #555;
+}
+
+
+
+/* Buttons (optional for forms/services) */
+button {
+  padding: 12px 24px;
+  background: #ffce54;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: #f6bb42;
+  transform: translateY(-2px);
+}
+/* ===== SMOOTH THEME TRANSITION ===== */
+body {
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ===== LIGHT MODE ===== */
+body.light {
+  background: #ffffff;
+  color: #111;
+}
+
+/* ===== DARK MODE ===== */
+body.dark {
+  background: #0f172a;
+  color: #fff;
+}
+
+/* Example section theme support */
+body.dark .page {
+  background: #0f172a;
+}
+
+body.light .page {
+  background: #ffffff;
+}

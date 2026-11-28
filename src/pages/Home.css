@@ -1,0 +1,190 @@
+/* ================================= */
+/* ===== HERO SECTION ===== */
+/* ================================= */
+.page.home {
+  width: 100%;
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: transparent; /* handled by theme */
+  transition: all 0.5s ease;
+}
+
+/* Hero Image */
+.hero-image {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  object-fit: cover;
+  animation: float 6s ease-in-out infinite;
+  transition: transform 0.4s ease, box-shadow 0.4s ease, border 0.4s ease;
+  border: 4px solid; /* color by theme */
+  box-shadow: 0 0 25px; /* color by theme */
+}
+
+.hero-image:hover {
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow: 0 0 50px; /* color by theme */
+}
+
+/* Floating animation for hero image */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Hero Text */
+.hero-text h1 {
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1.2;
+  transition: color 0.5s ease;
+}
+
+.hero-text h2 {
+  font-size: 1.6rem;
+  margin: 12px 0;
+  transition: color 0.5s ease;
+  min-height: 2rem; /* prevent layout jump while typing */
+}
+
+.hero-text p {
+  font-size: 15px;
+  line-height: 1.7;
+  opacity: 0.85;
+  max-width: 520px;
+  margin: 10px auto 0 auto;
+  transition: color 0.5s ease;
+}
+
+/* Gradient Highlight */
+.highlight {
+  background: linear-gradient(135deg, var(--highlight-start), var(--highlight-end));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  transition: background 0.5s ease;
+}
+
+/* Blinking cursor for typing effect */
+.cursor {
+  display: inline-block;
+  width: 1ch;
+  animation: blink 0.8s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+/* Social Links */
+.social-links {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.social-links a {
+  font-size: 24px;
+  color: var(--social-color);
+  transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+  color: var(--social-hover);
+  transform: translateY(-5px) scale(1.1);
+  text-shadow: 0 0 15px var(--social-hover);
+}
+
+/* ================================= */
+/* ===== RESPONSIVE ===== */
+/* ================================= */
+@media (max-width: 768px) {
+  .hero-text h1 { font-size: 2rem; }
+  .hero-text h2 { font-size: 1.2rem; }
+  .hero-text p { font-size: 14px; max-width: 90%; }
+  .hero-image { width: 160px; height: 160px; }
+  .social-links a { font-size: 20px; gap: 12px; }
+}
+
+@media (max-width: 480px) {
+  .hero-text h1 { font-size: 1.6rem; line-height: 1.3; }
+  .hero-text h2 { font-size: 1rem; line-height: 1.3; }
+  .hero-text p { font-size: 13px; max-width: 95%; }
+  .hero-image { width: 120px; height: 120px; }
+  .social-links a { font-size: 18px; gap: 10px; }
+}
+
+@media (max-width: 360px) {
+  .hero-text h1 { font-size: 1.4rem; }
+  .hero-text h2 { font-size: 0.9rem; }
+  .hero-text p { font-size: 12px; }
+  .hero-image { width: 100px; height: 100px; }
+  .social-links a { font-size: 16px; gap: 8px; }
+}
+
+/* ================================= */
+/* ===== DARK/LIGHT THEME ======= */
+/* ================================= */
+
+/* DARK MODE */
+body.dark {
+  --highlight-start: #ea41ce;
+  --highlight-end: #ea41ce;
+  --hero-text: #fff;
+  --social-color: rgba(255,255,255,0.7);
+  --social-hover: #ea41ce;
+  --hero-border: #00eaff;
+  --hero-shadow: rgba(0,234,255,0.4);
+}
+
+body.dark .hero-text h1,
+body.dark .hero-text h2,
+body.dark .hero-text p {
+  color: var(--hero-text);
+}
+
+body.dark .hero-image {
+  border-color: var(--hero-border);
+  box-shadow: 0 0 25px var(--hero-shadow);
+}
+
+body.dark .hero-image:hover {
+  box-shadow: 0 0 50px var(--hero-shadow);
+}
+
+/* LIGHT MODE */
+body.light {
+  --highlight-start: #ea41ce;
+  --highlight-end: #ea41ce;
+  --hero-text: #111;
+  --social-color: rgba(0,0,0,0.7);
+  --social-hover: #ea41ce;
+  --hero-border: #00eaff;
+  --hero-shadow: rgba(0,234,255,0.3);
+}
+
+body.light .hero-text h1,
+body.light .hero-text h2,
+body.light .hero-text p {
+  color: var(--hero-text);
+}
+
+body.light .hero-image {
+  border-color: var(--hero-border);
+  box-shadow: 0 0 25px var(--hero-shadow);
+}
+
+body.light .hero-image:hover {
+  box-shadow: 0 0 50px var(--hero-shadow);
+}
