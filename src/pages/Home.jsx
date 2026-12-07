@@ -48,7 +48,7 @@ export default function Home() {
         </h2>
 <br></br>
         <p>
-          I A reliable and detail-oriented General Admin VA based in Quezon City. I help busy professionals and business owners stay organized, save time, and focus on what matters most, while I handle the daily admin tasks for you. Let's make your workload lighter!
+          I am reliable and detail-oriented General Admin VA based in Quezon City. I help busy professionals and business owners stay organized, save time, and focus on what matters most, while I handle the daily admin tasks for you. Let's make your workload lighter!
         </p>
 
         {/* Social Links */}
