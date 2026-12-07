@@ -162,6 +162,24 @@ export default function Contact() {
 
         </div>
       </section>
+       {/* CLOSING SECTION */}
+        <div className="about-footer">
+
+          <h2>
+            Every journey starts somewhere.
+          </h2>
+
+          <p>
+            This is only one part of my story. I'm continuously
+            learning, growing, and creating new opportunities
+            for myself.
+          </p>
+
+          <span>
+            THANK YOU FOR VISITING MY PORTFOLIO
+          </span>
+
+        </div>
 
       {/* MODERN FOOTER */}
       <footer className="footer">
@@ -178,7 +196,7 @@ export default function Contact() {
             <h4>Quick Links</h4>
             <a href="#home">Home</a>
             <a href="#skill">Skills</a>
-            <a href="#about">Projects</a>
+            <a href="#about">About Me</a>
             <a href="#contact">Contact</a>
           </div>
 
@@ -187,7 +205,7 @@ export default function Contact() {
             <h4>Connect</h4>
 
             <a
-              href="https://www.facebook.com/josefernan.miranda"
+              href="https://www.facebook.com/reign.zenitram"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -195,15 +213,15 @@ export default function Contact() {
             </a>
 
             <a
-              href="https://github.com/kuyaJoseDev"
+              href="https://www.instagram.com/Iamreign93?fbclid=IwY2xjawWDCfJleHRuA2FlbQIxMABwZG9mAWJyaWQRMUdNajFZQkhaU2FvYzJLQ3NzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfhaEauA8pnEtgFVYmWu3H6Z3kK2FE_DpUkNBMabbo_XIShUpJM3YeflRt-Ko_aem_SZEfNKgwj67ihbC_jd6niAx`"
               target="_blank"
               rel="noopener noreferrer"
             >
-              GitHub
+              Instagram
             </a>
 
             <a
-              href="https://www.linkedin.com/in/jose-fernan-miguela-51604b386/"
+              href="https://www.linkedin.com/in/irene-martinez-530a6b418/"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -216,7 +234,7 @@ export default function Contact() {
         {/* COPYRIGHT */}
         <div className="footer-bottom">
           <p>
-            © {new Date().getFullYear()} Jose. All rights reserved.
+            © {new Date().getFullYear()} Irene Martinez. All rights reserved.
           </p>
         </div>
       </footer>

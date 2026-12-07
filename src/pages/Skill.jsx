@@ -15,11 +15,11 @@ export default function Skill() {
         "./images/canva.jpg",
     },
     {
-      name: "Google Sheets",
+      name: "Google Workspace",
       level: 85,
-      description: "Cloud-based spreadsheet application for data analysis and visualization.",
+      description: "Suite of cloud-based productivity and collaboration tools.",
       image:
-        "./images/googlesheets.jpg",
+        "./images/googleworkspace.jpg",
     },
     {
       name: "Customer Service",
@@ -28,30 +28,9 @@ export default function Skill() {
       image:
         "./images/customerservice.jpg",
     },
-    {
-      name: "Word Application",
-      level: 95,
-      description: "Word processing software for creating and editing documents.",
-      image:
-        "./images/wordapp.jpg",
-    },
-    {
-      name: "Google Calendar",
-      level: 80,
-      description: "Online calendar application for scheduling and managing events.",
-      image:
-        "./images/googlecalendar.jpg",
-    },
-
-    // ✅ NEW DESIGN SKILLS
-    {
-      name: "Google Drive",
-      level: 100,
-      description:
-        "Cloud storage and file management service for storing, sharing and collaborating on files.",
-      image:
-        "./images/googledrive.jpg",
-    },
+   
+   
+   
     {
       name: "ZOOM",
       level: 80,
@@ -60,22 +39,8 @@ export default function Skill() {
       image:
         "./images/zoom.jpg",
     },
-{
-  name: "Google Meet",
-  level: 80,
-  description:
-    "Video conferencing and communication platform.",
-  image:
-    "./images/googlemeet.jpg",
-},
-    {
-      name: "Data Encoder",
-      level: 86,
-      description:
-        "Responsible for accurately inputting and managing data in various systems and databases.",
-      image:
-        "./images/dataencoder.jpg",
-    },
+
+  
    
   ];
 

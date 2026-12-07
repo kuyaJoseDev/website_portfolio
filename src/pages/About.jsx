@@ -140,9 +140,8 @@ export default function About() {
             </h1>
 
             <p className="hero-description">
-              Welcome to my personal space! Here you can learn
-              more about my educational journey, background,
-              and the experiences that continue to shape who I am.
+           I'm based in Quezon City, Metro Manila, Philippines with hands-on experience working in government and private company. My background has trained me to be organized, detail-focused, and committed to quality and strict confidentiality values I consistently bring to every task I handle.
+I'm passionate about helping others work more efficiently. I'm a quick learner, reliable, and always ready to adapt to your preferred workflow. Outside of work, I enjoy designing and 
             </p>
 
             <div className="hero-line"></div>
@@ -331,24 +330,7 @@ export default function About() {
 
         </div>
 
-        {/* CLOSING SECTION */}
-        <div className="about-footer">
-
-          <h2>
-            Every journey starts somewhere.
-          </h2>
-
-          <p>
-            This is only one part of my story. I'm continuously
-            learning, growing, and creating new opportunities
-            for myself.
-          </p>
-
-          <span>
-            THANK YOU FOR VISITING MY PORTFOLIO
-          </span>
-
-        </div>
+       
 
       </div>
 

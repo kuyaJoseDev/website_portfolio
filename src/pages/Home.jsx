@@ -9,7 +9,7 @@ export default function Home() {
       
       {/* Hero Image */}
       <motion.img
-        src="/images/M1.jpg"
+        src="/images/Irene.jpg"
         alt="Irene Calvario Martinez"
         className="hero-image"
         initial={{ opacity: 0, scale: 0.7 }}
@@ -25,9 +25,9 @@ export default function Home() {
         transition={{ duration: 1, delay: 0.4 }}
       >
         <h1>
-          Hi, I’m <br></br> <span className="highlight">Irene Calvario Martinez</span>
+          Hi, I’m <span className="highlight">Irene </span>
         </h1>
-
+<br></br>
         {/* ✅ TYPING ANIMATION */}
         <h2 className="typing-text">
           <TypeAnimation
@@ -46,23 +46,17 @@ export default function Home() {
             cursor={true}
           />
         </h2>
-
+<br></br>
         <p>
-          I am a highly skilled and dedicated professional with a strong background
+          I A reliable and detail-oriented General Admin VA based in Quezon City. I help busy professionals and business owners stay organized, save time, and focus on what matters most, while I handle the daily admin tasks for you. Let's make your workload lighter!
         </p>
 
         {/* Social Links */}
         <div className="social-links">
-          <a
-            href="https://github.com/kuyaJoseDev"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <i className="fab fa-github"></i>
-          </a>
+         
 
           <a
-            href="https://www.linkedin.com/in/jose-devs-51604b386/"
+            href="https://www.linkedin.com/in/irene-martinez-530a6b418/"
             target="_blank"
             rel="noreferrer"
           >
@@ -70,7 +64,7 @@ export default function Home() {
           </a>
 
           <a
-            href="https://www.facebook.com/josefernan.miranda"
+            href="https://www.facebook.com/reign.zenitram"
             target="_blank"
             rel="noreferrer"
           >
@@ -78,11 +72,11 @@ export default function Home() {
           </a>
 
           <a
-            href="https://x.com/JoseFernan0905"
+            href="https://www.instagram.com/Iamreign93?fbclid=IwY2xjawWDCfJleHRuA2FlbQIxMABwZG9mAWJyaWQRMUdNajFZQkhaU2FvYzJLQ3NzcnRjBmFwcF9pZBAyMjIwMzkxNzg4MjAwODkyAAEfhaEauA8pnEtgFVYmWu3H6Z3kK2FE_DpUkNBMabbo_XIShUpJM3YeflRt-Ko_aem_SZEfNKgwj67ihbC_jd6niAx`"
             target="_blank"
             rel="noreferrer"
           >
-            <i className="fab fa-twitter"></i>
+            <i className="fab fa-instagram"></i>
           </a>
         </div>
       </motion.div>

@@ -227,3 +227,159 @@ body.light {
   --modal-overlay-bg: rgba(255,255,255,0.6);
   --button-gradient: linear-gradient(90deg,#4f46e5,#7c3aed);
 }
+
+/* ========================================
+   SERVICE IMAGE CAROUSEL
+======================================== */
+
+.service-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  background: var(--card-bg);
+}
+
+/* Carousel Image */
+.service-carousel .carousel-image {
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 0;
+  animation: carouselFade 0.6s ease;
+}
+
+/* Image transition */
+@keyframes carouselFade {
+  from {
+    opacity: 0.3;
+    transform: scale(1.02);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Previous and Next Buttons */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 5;
+  transition: all 0.3s ease;
+}
+
+.carousel-btn:hover {
+  background: var(--highlight-glow);
+  color: #fff;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 0 15px var(--highlight-glow);
+}
+
+.carousel-btn.prev {
+  left: 12px;
+}
+
+.carousel-btn.next {
+  right: 12px;
+}
+
+/* Carousel Dots */
+.carousel-dots {
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  z-index: 5;
+}
+
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.carousel-dot:hover {
+  background: #fff;
+  transform: scale(1.2);
+}
+
+.carousel-dot.active {
+  width: 25px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+}
+
+/* Modal carousel image spacing */
+.service-modal .service-carousel img.carousel-image {
+  margin-bottom: 0;
+}
+
+/* ========================================
+   RESPONSIVE CAROUSEL
+======================================== */
+
+@media (max-width: 768px) {
+  .service-carousel .carousel-image {
+    height: 240px;
+  }
+
+  .carousel-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .service-carousel .carousel-image {
+    height: 200px;
+  }
+
+  .carousel-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .carousel-dots {
+    bottom: 10px;
+    gap: 7px;
+  }
+
+  .carousel-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .carousel-dot.active {
+    width: 20px;
+  }
+}
+

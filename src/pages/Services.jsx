@@ -4,40 +4,57 @@ import "./Services.css";
 
 export default function Services() {
   const [selectedService, setSelectedService] = useState(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
+
   const cardsRef = useRef([]);
 
   const servicesData = [
     {
       title: "Data entry",
-      image: "/images/Data.jpg",
-      desc: "Data entry is the process of inputting, updating, and converting raw information into structured digital systems.",
+      images: [
+        "/images/Data.jpg",
+        "/images/Picture7.jpg",
+        "/images/Picture5.jpg",
+        "/images/Picture6.jpg",
+      ],
+      desc: "creating neat, easy-to-find digital files",
       details:
         "I accurately input and manage data, ensuring its integrity and accessibility for analysis and decision-making.",
     },
     {
-      title: "Chat Support",
-      image: "/images/livechat.jpg",
-      desc: "Providing real-time chat support to customers.",
+      title: "Calendar & Schedule Management",
+      images: [
+           "/images/calendar1.jpg",
+        "/images/Picture2.jpg",
+     
+      ],
+      desc: "organizing appointments and meetings",
       details:
-        "I assist customers through live chat, addressing inquiries and resolving issues promptly.",
+        "I help you organize your calendar, set reminders, and manage appointments to ensure you never miss an important event.",
     },
     {
-      title: "Customer email support",
-      image: "/images/emailsupport.jpg",
-      desc: "Providing email support to customers.",
+      title: "Email & Inbox Management",
+      images: [
+        "/images/emailsupport.jpg",
+         "/images/Picture1.jpg",
+      ],
+      desc: "Sorting, labeling, and drafting responses.",
       details:
-        "I respond to customer inquiries via email in a timely and professional manner.",
+        "I help you manage your email inbox, prioritize messages, and draft professional responses to ensure effective communication.",
     },
     {
-      title: "Google Workspace",
-      image: "/images/GoogleWorkplace.jpg",
-      desc: "Utilizing Google Workspace tools for efficient collaboration and productivity.",
+      title: "General Admin Support",
+      images: [
+        "/images/Picture4.jpg",
+       
+      ],
+      desc: "other tasks you need help with, just ask!",
       details:
-        "I leverage Google Workspace applications like Gmail, Docs, Sheets, and Drive to streamline workflows and enhance team collaboration.",
+        "I assist with various administrative tasks, including document management, data organization, and communication using Google Workspace tools.",
     },
   ];
 
-  // IntersectionObserver for scroll-triggered animations
+  // Scroll animations
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -48,9 +65,7 @@ export default function Services() {
           }
         });
       },
-      {
-        threshold: 0.2,
-      }
+      { threshold: 0.2 }
     );
 
     cardsRef.current.forEach((card) => {
@@ -59,6 +74,41 @@ export default function Services() {
 
     return () => observer.disconnect();
   }, []);
+
+  // Automatic slideshow for selected service
+  useEffect(() => {
+    if (!selectedService) return;
+
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) =>
+        (prev + 1) % selectedService.images.length
+      );
+    }, 10000);
+
+    return () => clearInterval(interval);
+  }, [selectedService]);
+
+  // Open service modal
+  const openService = (service) => {
+    setCurrentSlide(0);
+    setSelectedService(service);
+  };
+
+  // Next slide
+  const nextSlide = () => {
+    setCurrentSlide(
+      (prev) => (prev + 1) % selectedService.images.length
+    );
+  };
+
+  // Previous slide
+  const prevSlide = () => {
+    setCurrentSlide(
+      (prev) =>
+        (prev - 1 + selectedService.images.length) %
+        selectedService.images.length
+    );
+  };
 
   return (
     <section className="page services">
@@ -70,16 +120,20 @@ export default function Services() {
             key={index}
             className="service-card"
             ref={(el) => (cardsRef.current[index] = el)}
-            onClick={() => setSelectedService(service)}
+            onClick={() => openService(service)}
           >
-            <img src={service.image} alt={service.title} />
+            <img
+              src={service.images[0]}
+              alt={service.title}
+            />
+
             <h2>{service.title}</h2>
             <p>{service.desc}</p>
           </div>
         ))}
       </div>
 
-      {/* MODAL POPUP */}
+      {/* SERVICE MODAL WITH CAROUSEL */}
       {selectedService && (
         <div
           className="service-modal-overlay"
@@ -96,10 +150,49 @@ export default function Services() {
               ✕
             </button>
 
-            <img
-              src={selectedService.image}
-              alt={selectedService.title}
-            />
+            {/* IMAGE CAROUSEL */}
+            <div className="service-carousel">
+              <img
+                key={currentSlide}
+                src={selectedService.images[currentSlide]}
+                alt={`${selectedService.title} ${currentSlide + 1}`}
+                className="carousel-image"
+              />
+
+              {/* PREVIOUS BUTTON */}
+              <button
+                className="carousel-btn prev"
+                onClick={prevSlide}
+                aria-label="Previous image"
+              >
+                ❮
+              </button>
+
+              {/* NEXT BUTTON */}
+              <button
+                className="carousel-btn next"
+                onClick={nextSlide}
+                aria-label="Next image"
+              >
+                ❯
+              </button>
+
+              {/* IMAGE INDICATORS */}
+              <div className="carousel-dots">
+                {selectedService.images.map((_, index) => (
+                  <button
+                    key={index}
+                    className={
+                      currentSlide === index
+                        ? "carousel-dot active"
+                        : "carousel-dot"
+                    }
+                    onClick={() => setCurrentSlide(index)}
+                    aria-label={`Go to slide ${index + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
 
             <h2>{selectedService.title}</h2>
             <p>{selectedService.details}</p>
